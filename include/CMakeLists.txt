@@ -1,9 +1,19 @@
 set(SOURCES
-    GarrysMod/Lua/Interface.h
-    GarrysMod/Lua/LuaBase.h
-    GarrysMod/Lua/SourceCompat.h
-    GarrysMod/Lua/Types.h
-    GarrysMod/Lua/UserData.h)
+    ./GarrysMod/Lua/Interface.h
+    ./GarrysMod/Lua/LuaBase.h
+		./GarrysMod/Lua/LuaConVars.h
+		./GarrysMod/Lua/LuaGameCallback.h
+		./GarrysMod/Lua/LuaInterface.h
+		./GarrysMod/Lua/LuaObject.h
+		./GarrysMod/Lua/LuaShared.h
+		./GarrysMod/Lua/PooledStrings.h
+    ./GarrysMod/Lua/SourceCompat.h
+    ./GarrysMod/Lua/Types.h
+    ./GarrysMod/Lua/UserData.h
+		./Platform.hpp
+		./lauxlib.h
+		./lua.hpp
+)
 
 add_library(gmod-module-base INTERFACE)
 target_include_directories(gmod-module-base INTERFACE ./)
