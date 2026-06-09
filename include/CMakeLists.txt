@@ -18,8 +18,16 @@ set(SOURCES
 add_library(gmod-module-base INTERFACE)
 target_include_directories(gmod-module-base INTERFACE ./)
 
-function(set_gmod_suffix_prefix library)
-	SET_TARGET_PROPERTIES(${library} PROPERTIES PREFIX "gmsv_")
+function(set_gmod_suffix_prefix prefix library)
+	if ("${prefix}" STREQUAL "gmsv")
+		SET_TARGET_PROPERTIES(${library} PROPERTIES PREFIX "gmsv_")
+	elseif("${prefix}" STREQUAL "gmcl")
+		SET_TARGET_PROPERTIES(${library} PROPERTIES PREFIX "gmcl_")
+	elseif("${prefix}" STREQUAL "gmsh")
+		SET_TARGET_PROPERTIES(${library} PROPERTIES PREFIX "gmsh_")
+	else()
+		message(FATAL_ERROR "Invalid prefix")
+	endif()
 
 	if(APPLE)
 		if("${CMAKE_SIZEOF_VOID_P}" STREQUAL "4")

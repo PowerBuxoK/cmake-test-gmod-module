@@ -4,4 +4,4 @@ set(SOURCES
 add_library(MetaTable SHARED ${SOURCES})
 target_link_libraries(MetaTable gmod-module-base)
 
-set_gmod_suffix_prefix(MetaTable)
+set_gmod_suffix_prefix(gmcl MetaTable)
